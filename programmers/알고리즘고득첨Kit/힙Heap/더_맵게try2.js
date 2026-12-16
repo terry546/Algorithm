@@ -16,12 +16,21 @@ class MinHeap {
     push(value) {
         this.heap.push(value);
         let idx = this.heap.length - 1;
+        console.log("idx: " + idx)
 
         while (idx > 0) {
             let parentIdx = Math.floor((idx - 1) / 2);
+            console.log("parentIdx: " + parentIdx, ", (idx - 1) / 2::: " + (idx - 1) / 2)
             if (this.heap[parentIdx] <= this.heap[idx]) break;
 
-            [this.heap[parentIdx], this.heap[idx]] = [this.heap[idx], this.heap[parentIdx]];
+
+            // [this.heap[parentIdx], this.heap[idx]] = [this.heap[idx], this.heap[parentIdx]];
+            // 부모와 현재 값의 자리를 서로 바꿈 (temp 변수 사용)
+            let temp = this.heap[parentIdx];
+            this.heap[parentIdx] = this.heap[idx];
+            this.heap[idx] = temp;
+
+            // 내 위치도 부모 위치로 한 칸 위로 이동
             idx = parentIdx;
         }
     }
@@ -64,6 +73,7 @@ function solution(scoville, K) {
 
     for (const s of scoville) {
         minHeap.push(s);
+        console.log(minHeap)
     }
 
     while (minHeap.size() > 1 && minHeap.peek() < K) {
@@ -75,3 +85,5 @@ function solution(scoville, K) {
 
     return minHeap.peek() >= K ? answer : -1;
 }
+
+solution([1, 2, 3, 9, 10, 12, 15], 7)
