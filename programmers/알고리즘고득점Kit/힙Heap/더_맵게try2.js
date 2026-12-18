@@ -21,6 +21,8 @@ class MinHeap {
         while (idx > 0) {
             let parentIdx = Math.floor((idx - 1) / 2);
             console.log("parentIdx: " + parentIdx, ", (idx - 1) / 2::: " + (idx - 1) / 2)
+            console.log(this.heap[parentIdx], this.heap[idx])
+            console.log(this.heap)
             if (this.heap[parentIdx] <= this.heap[idx]) break;
 
 
@@ -29,6 +31,7 @@ class MinHeap {
             let temp = this.heap[parentIdx];
             this.heap[parentIdx] = this.heap[idx];
             this.heap[idx] = temp;
+            console.log("디스힙" + this.heap)
 
             // 내 위치도 부모 위치로 한 칸 위로 이동
             idx = parentIdx;
@@ -36,7 +39,7 @@ class MinHeap {
     }
 
     // 가장 작은 값(루트) 꺼내기: 맨 뒤 값을 루트로 올리고 자식과 비교하며 아래로 내림
-    pop() {
+    popMin() {
         if (this.heap.length === 0) return null;
         if (this.heap.length === 1) return this.heap.pop();
 
@@ -73,12 +76,12 @@ function solution(scoville, K) {
 
     for (const s of scoville) {
         minHeap.push(s);
-        console.log(minHeap)
+        console.log("s: " + s)
     }
 
     while (minHeap.size() > 1 && minHeap.peek() < K) {
-        const min1 = minHeap.pop();
-        const min2 = minHeap.pop();
+        const min1 = minHeap.popMin();
+        const min2 = minHeap.popMin();
         minHeap.push(min1 + min2 * 2);
         answer++;
     }
